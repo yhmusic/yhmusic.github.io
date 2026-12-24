@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4X384CE0W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T4X384CE0W');
+</script>
+<meta name="google-site-verification" content="_37vRYuXyVTs3a_BRVOfKpAyF3KF0kwrOFXs6vBvo8I" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YH Music | yhmusic</title>
+    <meta name="description" content="YH MUSIC - استمع إلى أغانيك المفضلة عبر مشغل موسيقى بتصميم عصري.">
+<meta name="robots" content="index, follow">
+    <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Montserrat for stylish logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Dynamic Theme Variables */
+        :root {
+            --bg-main: #0b0b0c;
+            --bg-card: #151517;
+            --bg-card-hover: #1e1e22;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-color: #ffffff;
+            --accent-text: #000000;
+            --accent-glow: rgba(255, 255, 255, 0.18);
+            --accent-soft: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            padding-bottom: 145px;
+        }
+
+        /* Subtle Ambient Background Glow */
+        .ambient-bg {
+            position: fixed;
+            top: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 45vh;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            transition: background 0.5s ease;
+        }
+
+        .creator-credit {
+            display: block;
+            margin-top: 3px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Logo Typography */
+        .brand-logo {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 28px var(--accent-glow);
+            transition: all 0.4s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        /* Card & Track Styling */
+        .playlist-section {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .playlist-section:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .track-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+        .track-card:hover {
+            background-color: var(--bg-card-hover);
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 24px -8px var(--accent-glow);
+        }
+        .track-card.active {
+            background: linear-gradient(90deg, var(--accent-soft) 0%, var(--bg-card) 100%);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 22px -6px var(--accent-glow);
+        }
+
+        /* V1: Hide + and bookmark buttons on non-active cards in main playlists */
+        .track-card:not(.active) .track-extra-actions {
+            display: none;
+        }
+        .track-card.active .track-extra-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        /* Accent Utility Classes */
+        .accent-bg {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+        .accent-text {
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+        .accent-border {
+            border-color: var(--accent-color);
+            transition: border-color 0.3s ease;
+        }
+
+        /* Equalizer Animation */
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 16px;
+            width: 18px;
+        }
+        .eq-bar {
+            width: 3px;
+            background-color: var(--accent-color);
+            border-radius: 4px;
+            height: 4px;
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-paused .eq-bar {
+            animation: none;
+            height: 4px !important;
+        }
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* Range Slider Styling */
+        input[type="range"].custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: linear-gradient(to right, var(--accent-color) 0%, rgba(255, 255, 255, 0.16) 0%);
+            outline: none;
+            cursor: pointer;
+            transition: background 0.08s linear;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 12px var(--accent-glow);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type="range"].custom-slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 12px var(--accent-glow);
+            cursor: pointer;
+        }
+
+        /* Side Drawer */
+        .drawer-overlay {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer-panel {
+            background: #121214;
+            border-left: 1px solid var(--border-color);
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .drawer-panel.open {
+            transform: translateX(0);
+        }
+
+        /* Theme Color Accordion */
+        .color-picker-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .color-picker-content.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Sticky Bottom Player */
+        .sticky-player {
+            background: rgba(14, 14, 16, 0.84);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .yh-footer-support {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 12px 18px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+        .yh-support-link {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: none;
+            padding-bottom: 0;
+            direction: ltr;
+            transition: opacity 0.2s ease;
+        }
+        .yh-support-link:hover,
+        .yh-support-link:focus-visible {
+            opacity: 0.8;
+        }
+
+        .fav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            background: #0b0b0c;
+            color: #0b0b0c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+        .fav-btn:hover {
+            transform: scale(1.08);
+            border-color: #ffffff;
+            background: #16161a;
+        }
+        .fav-btn i {
+            -webkit-text-stroke: 1.2px #ffffff;
+            color: #0b0b0c;
+        }
+        .fav-btn.active {
+            color: #0b0b0c;
+            border-color: #ffffff;
+            background: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+        }
+        .fav-btn.active i {
+            -webkit-text-stroke: 0;
+            color: #0b0b0c;
+        }
+        .fav-empty-box {
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 40px 10px 36px;
+            color: var(--text-primary);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .search-input:focus {
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .ctrl-toggle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .ctrl-toggle-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .ctrl-toggle-btn.active {
+            background: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+        .repeat-one-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            font-size: 9px;
+            font-weight: 900;
+            line-height: 1;
+            padding: 2px 3.5px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            color: var(--accent-text);
+            border: 1px solid #0b0b0c;
+            display: none;
+        }
+        .ctrl-toggle-btn.repeat-one .repeat-one-badge {
+            display: inline-block;
+        }
+        .mini-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
+        }
+        .mini-action-btn:hover {
+            color: #ffffff;
+            border-color: var(--accent-color);
+            transform: scale(1.06);
+        }
+        .custom-pl-chip {
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .custom-pl-chip.active {
+            background: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: #141417;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Ambient Background Glow -->
+    <div class="ambient-bg"></div>
+
+    <!-- Header (Top Bar) - Minimalist: Center Logo + Hamburger Menu -->
+    <header class="sticky top-0 z-40 w-full h-20 flex items-center justify-center px-4 sm:px-8 border-b border-white/10 bg-[#0b0b0c]/80 backdrop-blur-xl">
+        <!-- Hamburger Menu Button (Top-Right in RTL) -->
+        <button id="menuBtn" aria-label="فتح القائمة" class="absolute right-4 sm:right-8 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all duration-200 flex flex-col justify-center items-center gap-[5px] group">
+            <span class="block w-6 h-[2px] bg-white rounded-full transition-all group-hover:w-5"></span>
+            <span class="block w-6 h-[2px] bg-white rounded-full transition-all"></span>
+            <span class="block w-6 h-[2px] bg-white rounded-full transition-all group-hover:w-4"></span>
+        </button>
+
+        <!-- Center Brand Name + Subtle Non-Interactive Credit -->
+        <div class="text-center leading-none">
+            <h1 class="brand-logo text-2xl sm:text-4xl font-black tracking-wider select-none">
+                YH Music
+            </h1>
+            <span class="creator-credit">YOUSSEF HASANIN</span>
+        </div>
+    </header>
+
+    <!-- Slide-Over Side Drawer Menu -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 z-50"></div>
+    <aside id="drawerPanel" class="drawer-panel fixed top-0 right-0 h-full w-[86vw] max-w-sm z-50 p-6 flex flex-col shadow-2xl overflow-y-auto">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="badge-dot"></div>
+                <span class="font-bold text-lg text-white">اعدادات YH Music</span>
+            </div>
+            <button id="closeMenuBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- 1. Master Volume Control -->
+        <div class="mt-7 p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <div class="flex items-center justify-between mb-3">
+                <label for="masterVolume" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i id="volumeIcon" class="fa-solid fa-volume-high accent-text w-5"></i>
+                    <span>مستوى الصوت العام</span>
+                </label>
+                <span id="volumePercent" class="text-xs font-bold px-2 py-0.5 rounded-md bg-white/10 text-white">75%</span>
+            </div>
+            <div class="flex items-center gap-3" dir="ltr">
+                <button id="muteToggleBtn" class="text-white/70 hover:text-white transition text-sm" title="كتم/تشغيل الصوت">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <input id="masterVolume" type="range" min="0" max="100" value="75" class="custom-slider flex-1">
+            </div>
+            <p class="text-[11px] text-zinc-400 mt-2">يتحكم هذا الخيار في مستوى صوت جميع الأغاني في الموقع.</p>
+        </div>
+
+        <!-- 2. Dynamic Theme Color Selector -->
+        <div class="mt-5">
+            <button id="toggleThemePicker" class="w-full p-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 flex items-center justify-between transition group">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-palette accent-text text-lg"></i>
+                    <span class="font-bold text-sm text-white">اضغط هنا لاختيار لون الموقع</span>
+                </div>
+                <i id="pickerArrow" class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-300"></i>
+            </button>
+
+            <div id="colorPickerContent" class="color-picker-content mt-3">
+                <div id="themeGrid" class="grid grid-cols-1 gap-2.5 p-1">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Bar inside Drawer -->
+        <div class="mt-5 p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
+            <p class="text-xs sm:text-sm text-zinc-300 font-semibold leading-relaxed">
+                للتواصل مع الدعم لاقتراح ميزه او اضافة اغنيه :
+                <a
+                    href="https://t.me/yhmusic_bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yh-support-link mr-1"
+                >
+                    اضغط هنا
+                </a>
+            </p>
+        </div>
+
+        <!-- Footer Info inside Drawer -->
+        <div class="mt-auto pt-6 border-t border-white/10 text-center">
+            <p class="text-xs text-zinc-500 font-semibold tracking-wide">YH MUSIC &bull; Youssef Hasanin</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-10">
+        <!-- View Switcher + Instant Search -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 px-1">
+            <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <button id="tabAllBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg transition">
+                    <i class="fa-solid fa-compact-disc ml-1.5"></i>
+                    كل القوائم
+                </button>
+                <button id="tabFavBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-white"></i>
+                    <span>المفضلة</span>
+                    <span id="favCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-black/15 text-black border border-black/20">0</span>
+                </button>
+                <button id="tabCustomBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>قوائمي</span>
+                    <span id="customPlCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white border border-white/20">0</span>
+                </button>
+            </div>
+
+            <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm pointer-events-none"></i>
+                <input id="searchInput" type="text" class="search-input" placeholder="ابحث عن أغنية أو مغني...">
+                <button id="clearSearchBtn" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs p-1" title="مسح البحث">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <section id="favoritesSection" class="playlist-section p-5 sm:p-7 hidden">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center">
+                        <i class="fa-solid fa-bookmark text-white text-lg"></i>
+                    </div>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-white">المفضلة</h2>
+                </div>
+                <span id="favSectionCount" class="text-xs font-bold px-3 py-1 rounded-full bg-white/[0.06] text-zinc-300 border border-white/10">
+                    0 أغاني
+                </span>
+            </div>
+            <div id="favoritesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- Custom Playlists Section -->
+        <section id="customPlaylistsSection" class="playlist-section p-5 sm:p-7 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-list-ul text-white text-lg"></i>
+                    </div>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-white">قوائم التشغيل الخاصة بك</h2>
+                </div>
+                <button id="openCreatePlBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg hover:opacity-90 transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>قائمة جديدة</span>
+                </button>
+            </div>
+            <div id="customPlChips" class="flex flex-wrap items-center gap-2 mb-5"></div>
+            <div id="customPlTracksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- Playlists Container -->
+        <div id="playlistsContainer" class="space-y-10"></div>
+
+        <!-- Scrollable Footer Section below all playlists -->
+        <div class="pt-5 pb-2 text-center border-t border-white/10">
+            <p class="text-sm font-bold tracking-widest text-zinc-400">
+                YH MUSIC &bull; Youssef Hasanin
+            </p>
+            <div id="footerSupportBox" class="yh-footer-support" dir="rtl">
+                <span>للتواصل مع الدعم لاقتراح ميزه او اضافة اغنيه :</span>
+                <a
+                    href="https://t.me/yhmusic_bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yh-support-link"
+                >
+                    اضغط هنا
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Sticky Audio Player -->
+    <footer id="stickyPlayer" class="sticky-player fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-8 py-3">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
+            <!-- Current Song Info -->
+            <div class="flex items-center gap-3.5 w-full sm:w-1/3 min-w-0">
+                <div id="playerDisc" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0 overflow-hidden relative">
+                    <div id="playerEq" class="eq-bars eq-paused">
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                        <div class="eq-bar"></div>
+                    </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h4 id="currentTrackTitle" class="text-sm sm:text-base font-bold text-white truncate">اختر أغنية للتشغيل</h4>
+                    <p id="currentTrackSubtitle" class="text-xs text-zinc-400 truncate">YH MUSIC &bull; Youssef Hasanin</p>
+                </div>
+                <button id="playerFavBtn" class="fav-btn" title="إضافة إلى المفضلة" aria-label="إضافة إلى المفضلة">
+                    <i class="fa-solid fa-bookmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Controls & Progress Bar -->
+            <div class="flex flex-col items-center w-full sm:w-1/3 gap-1.5">
+                <div class="flex items-center gap-5" style="direction: ltr;">
+                    <button id="shuffleBtn" type="button" class="ctrl-toggle-btn" title="تشغيل عشوائي">
+                        <i class="fa-solid fa-shuffle text-xs"></i>
+                    </button>
+                    <button id="prevBtn" class="text-zinc-400 hover:text-white transition p-1" title="الأغنية السابقة">
+                        <i class="fa-solid fa-backward-step text-lg"></i>
+                    </button>
+                    <button id="playPauseBtn" class="accent-bg w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition" title="تشغيل / إيقاف">
+                        <i id="playPauseIcon" class="fa-solid fa-play text-sm"></i>
+                    </button>
+                    <button id="nextBtn" class="text-zinc-400 hover:text-white transition p-1" title="الأغنية التالية">
+                        <i class="fa-solid fa-forward-step text-lg"></i>
+                    </button>
+                    <button id="repeatBtn" type="button" class="ctrl-toggle-btn" title="تكرار متوقف (انتقال للتالية)">
+                        <i class="fa-solid fa-repeat text-xs"></i>
+                        <span class="repeat-one-badge">1</span>
+                    </button>
+                </div>
+                <!-- Progress Bar (LTR so colored fill runs accurately from left to thumb) -->
+                <div class="w-full flex items-center gap-2.5 text-[11px] text-zinc-400 font-mono" dir="ltr">
+                    <span id="currentTimeLabel">0:00</span>
+                    <input id="progressSlider" type="range" min="0" max="100" value="0" class="custom-slider flex-1">
+                    <span id="durationLabel">0:00</span>
+                </div>
+            </div>
+
+            <!-- Quick Volume Sync Indicator (Desktop) -->
+            <div class="hidden sm:flex items-center justify-end gap-3 w-1/3" dir="ltr">
+                <button id="playerMuteBtn" class="text-zinc-400 hover:text-white transition">
+                    <i id="playerVolIcon" class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+                <input id="playerVolumeSlider" type="range" min="0" max="100" value="75" class="custom-slider max-w-[120px]">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Create Playlist Modal -->
+    <div id="createPlModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-white">إنشاء قائمة تشغيل جديدة</h3>
+                <button id="closeCreatePlModal" type="button" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <input id="newPlNameInput" type="text" class="search-input mb-4" style="padding:11px 14px;" placeholder="مثال: أغاني الجيم أو السفر...">
+            <div class="flex justify-end gap-2">
+                <button id="cancelCreatePlBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white">إلغاء</button>
+                <button id="confirmCreatePlBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg">إنشاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Track to Playlist Modal -->
+    <div id="addToPlModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="addToPlTitle" class="text-base font-extrabold text-white">إضافة إلى قائمة</h3>
+                <button id="closeAddToPlModal" type="button" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="addToPlList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <audio id="realAudio" preload="metadata"></audio>
+
+    <script>
+        const THEMES = [
+            { id: 'bw', name: 'أسود وأبيض (الافتراضي)', accent: '#ffffff', text: '#000000', glow: 'rgba(255, 255, 255, 0.22)', soft: 'rgba(255, 255, 255, 0.08)' },
+            { id: 'blue', name: 'أزرق ملكي', accent: '#3b82f6', text: '#ffffff', glow: 'rgba(59, 130, 246, 0.35)', soft: 'rgba(59, 130, 246, 0.14)' },
+            { id: 'red', name: 'أحمر ناري', accent: '#ef4444', text: '#ffffff', glow: 'rgba(239, 68, 68, 0.35)', soft: 'rgba(239, 68, 68, 0.14)' },
+            { id: 'purple', name: 'بنفسجي نيون', accent: '#a855f7', text: '#ffffff', glow: 'rgba(168, 85, 247, 0.38)', soft: 'rgba(168, 85, 247, 0.15)' },
+            { id: 'emerald', name: 'أخضر زمردي', accent: '#10b981', text: '#042f2e', glow: 'rgba(16, 185, 129, 0.32)', soft: 'rgba(16, 185, 129, 0.14)' },
+            { id: 'gold', name: 'ذهبي فاخر', accent: '#eab308', text: '#000000', glow: 'rgba(234, 179, 8, 0.32)', soft: 'rgba(234, 179, 8, 0.13)' },
+            { id: 'cyan', name: 'سماوي هادئ', accent: '#06b6d4', text: '#000000', glow: 'rgba(6, 182, 212, 0.32)', soft: 'rgba(6, 182, 212, 0.14)' }
+        ];
+
+        const PLAYLISTS = [
+            {
+                id: 'ala_mazagak',
+                title: 'على مزاجك',
+                icon: 'fa-crown',
+                mood: 'tarab',
+                tracks: [
+                    { id: 'w1', title: 'كلام الناس', artist: 'جورج وسوف', duration: 423.048, src: 'audio/w1.mp3' },
+                    { id: 'w2', title: 'حرمنا من انسك ليه', artist: 'جورج وسوف', duration: 316.343, src: 'audio/w2.mp3' },
+                    { id: 'w3', title: 'كلامك يا حبيبي', artist: 'جورج وسوف', duration: 327, src: 'audio/w3.mp3' },
+                    { id: 'w4', title: 'طبيب جراح', artist: 'جورج وسوف', duration: 381.182, src: 'audio/w4.mp3' },
+                    { id: 'r1', title: 'من يوم هواك', artist: 'جورج الراسي', duration: 228, src: 'audio/r1.mp3' },
+                    { id: 'r2', title: 'قمر الزمان', artist: 'جورج الراسي', duration: 315, src: 'audio/r2.mp3' }
+                ]
+            },
+            {
+                id: 'calm',
+                title: 'عشوائي',
+                icon: 'fa-moon',
+                mood: 'chill',
+                tracks: [
+                    { id: 'c1', title: 'غبي (حوده بندق)', artist: 'حوده بندق', duration: 247.152, src: 'audio/c1.mp3' },
+                    { id: 'c2', title: 'يا زميلي', artist: 'أغاني هادئة', duration: 197, src: 'audio/c2.mp3' },
+                    { id: 'c3', title: 'تباعا تباعا', artist: 'شيرين', duration: 257.832, src: 'audio/c3.mp3' },
+                    { id: 'c4', title: 'انا امتى نسيتك', artist: 'غير محدد', duration: 323.474, src: 'audio/c4.mp3' },
+                    { id: 'c5', title: 'آسف يا امبارح', artist: 'غير محدد', duration: 0, src: 'audio/c5.mp3' },
+                    { id: 'c6', title: 'مشاعر', artist: 'شيرين', duration: 0, src: 'audio/c6.mp3' },
+                    { id: 'c7', title: 'كان في صوره', artist: 'غير محدد', duration: 0, src: 'audio/c7.mp3' },
+                    { id: 'c8', title: 'جوا عقلي', artist: 'غير محدد', duration: 0, src: 'audio/c8.mp3' },
+                    { id: 'c9', title: 'القلب مات', artist: 'حوده بندق', duration: 0, src: 'audio/c9.mp3' },
+                    { id: 'c10', title: 'خيبت توقعاتك', artist: 'حوده بندق', duration: 0, src: 'audio/c10.mp3' }
+                ]
+            },
+            {
+                id: 'pubg',
+                title: 'المووود',
+                icon: 'fa-fire-flame-curved',
+                mood: 'hype',
+                tracks: [
+                    { id: 'p1', title: 'نامت ساعه بحضيني', artist: 'محمد الساهر', duration: 243, src: 'audio/p1.mp3' },
+                    { id: 'p2', title: 'ريميكس ببجي (janouppp)', artist: 'janouppp Remix', duration: 310.413, src: 'audio/p2.mp3' },
+                    { id: 'p3', title: 'QUE LOUCURA', artist: 'Phonk Mix', duration: 60.108, src: 'audio/p3.mp3' },
+                    { id: 'p4', title: 'TSELUY FUNK', artist: 'Phonk / Funk', duration: 164.023, src: 'audio/p4.mp3' }
+                ]
+            }
+        ];
+
+        const ALL_TRACKS = [];
+        PLAYLISTS.forEach(pl => {
+            pl.tracks.forEach(t => ALL_TRACKS.push({ ...t, mood: pl.mood, playlistTitle: pl.title }));
+        });
+
+        const FAV_STORAGE_KEY = 'yh_music_favorites_v1';
+        const THEME_STORAGE_KEY = 'yh_music_theme_v1';
+        const VOL_STORAGE_KEY = 'yh_music_volume_v1';
+
+        let currentThemeId = localStorage.getItem(THEME_STORAGE_KEY) || 'bw';
+        let currentTrackIndex = -1;
+        let isPlaying = false;
+        let currentTime = 0;
+        let masterVolume = 0.75;
+        let isMuted = false;
+        let progressInterval = null;
+        const realAudio = document.getElementById('realAudio');
+        let usingRealAudio = false;
+        let activeView = 'all';
+        let favoriteIds = loadFavorites();
+
+        const CUSTOM_PL_KEY = 'yh_music_custom_playlists_v1';
+        const SESSION_KEY = 'yh_music_session_v1';
+
+        let searchQuery = '';
+        let shuffleMode = false;
+        let repeatMode = 'off'; // off | one (V1: repeat single track vs advance to next)
+        let customPlaylists = loadCustomPlaylists();
+        let activeCustomPlId = customPlaylists[0]?.id || null;
+        let pendingTrackIdForPl = null;
+
+        function loadCustomPlaylists() {
+            try {
+                const raw = localStorage.getItem(CUSTOM_PL_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCustomPlaylists() {
+            try {
+                localStorage.setItem(CUSTOM_PL_KEY, JSON.stringify(customPlaylists));
+            } catch {}
+        }
+
+        function saveSession() {
+            try {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    trackIndex: currentTrackIndex,
+                    currentTime,
+                    shuffleMode,
+                    repeatMode
+                }));
+            } catch {}
+        }
+
+        function updateCustomPlBadge() {
+            const el = document.getElementById('customPlCountBadge');
+            if (el) el.textContent = String(customPlaylists.length);
+        }
+
+        function normalizeArabic(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/[ـ\u064B-\u065F]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function matchesSearch(track) {
+            if (!searchQuery) return true;
+            const q = normalizeArabic(searchQuery);
+            const titleMatch = normalizeArabic(track.title).includes(q);
+            const artistMatch = normalizeArabic(track.artist).includes(q);
+            return titleMatch || artistMatch;
+        }
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAV_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteIds));
+            } catch {}
+        }
+
+        function isFavorite(trackId) {
+            return favoriteIds.includes(trackId);
+        }
+
+        function toggleFavorite(trackId, event) {
+            if (event) event.stopPropagation();
+            if (favoriteIds.includes(trackId)) {
+                favoriteIds = favoriteIds.filter(id => id !== trackId);
+            } else {
+                favoriteIds.push(trackId);
+            }
+            saveFavorites();
+            updateFavoritesUI();
+            renderPlaylists();
+            renderFavoritesSection();
+        }
+
+        let audioCtx = null;
+        let masterGainNode = null;
+        let synthTimer = null;
+        let stepCounter = 0;
+
+        const playlistsContainer = document.getElementById('playlistsContainer');
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerPanel = document.getElementById('drawerPanel');
+        const toggleThemePicker = document.getElementById('toggleThemePicker');
+        const colorPickerContent = document.getElementById('colorPickerContent');
+        const pickerArrow = document.getElementById('pickerArrow');
+        const themeGrid = document.getElementById('themeGrid');
+
+        const masterVolumeSlider = document.getElementById('masterVolume');
+        const playerVolumeSlider = document.getElementById('playerVolumeSlider');
+        const volumePercent = document.getElementById('volumePercent');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const playerVolIcon = document.getElementById('playerVolIcon');
+        const muteToggleBtn = document.getElementById('muteToggleBtn');
+        const playerMuteBtn = document.getElementById('playerMuteBtn');
+
+        const currentTrackTitle = document.getElementById('currentTrackTitle');
+        const currentTrackSubtitle = document.getElementById('currentTrackSubtitle');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressSlider = document.getElementById('progressSlider');
+        const currentTimeLabel = document.getElementById('currentTimeLabel');
+        const durationLabel = document.getElementById('durationLabel');
+        const playerEq = document.getElementById('playerEq');
+        const tabAllBtn = document.getElementById('tabAllBtn');
+        const tabFavBtn = document.getElementById('tabFavBtn');
+        const favCountBadge = document.getElementById('favCountBadge');
+        const favoritesSection = document.getElementById('favoritesSection');
+        const favoritesGrid = document.getElementById('favoritesGrid');
+        const favSectionCount = document.getElementById('favSectionCount');
+        const playerFavBtn = document.getElementById('playerFavBtn');
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updateProgressFill(percent) {
+            const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
+            progressSlider.value = clamped;
+            progressSlider.style.background = `linear-gradient(to right, var(--accent-color) ${clamped}%, rgba(255, 255, 255, 0.16) ${clamped}%)`;
+        }
+
+        function renderThemes() {
+            themeGrid.innerHTML = '';
+            THEMES.forEach(theme => {
+                const btn = document.createElement('button');
+                const isActive = theme.id === currentThemeId;
+                btn.className = `flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl border transition ${
+                    isActive ? 'bg-white/15 border-white/40' : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.08]'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-5 h-5 rounded-full border border-white/20 shadow-md" style="background-color: ${theme.accent}; box-shadow: 0 0 12px ${theme.glow};"></span>
+                        <span class="text-sm font-semibold text-white">${theme.name}</span>
+                    </div>
+                    ${isActive ? '<i class="fa-solid fa-check text-xs text-white"></i>' : ''}
+                `;
+                btn.addEventListener('click', () => applyTheme(theme.id));
+                themeGrid.appendChild(btn);
+            });
+        }
+
+        function applyTheme(themeId) {
+            const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
+            currentThemeId = theme.id;
+            try { localStorage.setItem(THEME_STORAGE_KEY, currentThemeId); } catch {}
+            const root = document.documentElement;
+            root.style.setProperty('--accent-color', theme.accent);
+            root.style.setProperty('--accent-text', theme.text);
+            root.style.setProperty('--accent-glow', theme.glow);
+            root.style.setProperty('--accent-soft', theme.soft);
+            updateVolumeSliderFill(Math.round(masterVolume * 100));
+            updateProgressFill(progressSlider.value);
+            renderThemes();
+        }
+
+        function renderPlaylists() {
+            playlistsContainer.innerHTML = '';
+            let globalIdx = 0;
+
+            PLAYLISTS.forEach(pl => {
+                const section = document.createElement('section');
+                section.className = 'playlist-section p-5 sm:p-7';
+
+                const headerHTML = `
+                    <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                                <i class="fa-solid ${pl.icon} accent-text text-lg"></i>
+                            </div>
+                            <h2 class="text-lg sm:text-2xl font-extrabold text-white">${pl.title}</h2>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/[0.06] text-zinc-300 border border-white/10">
+                            ${pl.tracks.length} أغاني
+                        </span>
+                    </div>
+                `;
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+
+                const filteredTracks = pl.tracks.filter(matchesSearch);
+                if (filteredTracks.length === 0) return;
+                filteredTracks.forEach((track) => {
+                    const tIdx = ALL_TRACKS.findIndex(t => t.id === track.id);
+                    const indexForTrack = tIdx >= 0 ? tIdx : globalIdx;
+                    globalIdx++;
+
+                    const isActive = indexForTrack === currentTrackIndex;
+                    const card = document.createElement('div');
+                    card.className = `track-card p-4 flex items-center justify-between gap-4 ${isActive ? 'active' : ''}`;
+                    card.dataset.index = indexForTrack;
+
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-sm ${
+                                isActive ? 'accent-bg' : 'bg-white/[0.07] text-zinc-300'
+                            }">
+                                ${isActive && isPlaying
+                                    ? `<div class="eq-bars" style="height:12px;"><div class="eq-bar" style="background:var(--accent-text)"></div><div class="eq-bar" style="background:var(--accent-text)"></div><div class="eq-bar" style="background:var(--accent-text)"></div></div>`
+                                    : (tIdx + 1)
+                                }
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm sm:text-base font-bold text-white truncate">${track.title}</h3>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 flex-shrink-0">
+                            <span class="text-xs font-mono text-zinc-400 hidden sm:inline">${formatTime(track.duration)}</span>
+                            <div class="track-extra-actions">
+                                <button type="button" class="mini-action-btn" data-add-pl-id="${track.id}" title="إضافة لقائمة" aria-label="إضافة لقائمة">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                                <button type="button" class="fav-btn ${isFavorite(track.id) ? 'active' : ''}" data-fav-id="${track.id}" title="المفضلة" aria-label="المفضلة">
+                                    <i class="fa-solid fa-bookmark text-xs"></i>
+                                </button>
+                            </div>
+                            <button type="button" class="w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] hover:scale-105 transition text-white">
+                                <i class="fa-solid ${isActive && isPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+
+                    const favBtn = card.querySelector('[data-fav-id]');
+                    if (favBtn) {
+                        favBtn.addEventListener('click', (e) => toggleFavorite(track.id, e));
+                    }
+                    const addPlBtn = card.querySelector('[data-add-pl-id]');
+                    if (addPlBtn) {
+                        addPlBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openAddToPlModal(track.id);
+                        });
+                    }
+                    card.addEventListener('click', () => {
+                        if (currentTrackIndex === indexForTrack) {
+                            togglePlayPause();
+                        } else {
+                            playTrack(indexForTrack);
+                        }
+                    });
+
+                    grid.appendChild(card);
+                });
+
+                section.innerHTML = headerHTML;
+                section.appendChild(grid);
+                playlistsContainer.appendChild(section);
+            });
+
+            if (playlistsContainer.children.length === 0) {
+                playlistsContainer.innerHTML = `
+                    <div class="fav-empty-box space-y-3">
+                        <div>لا توجد نتائج مطابقة للبحث «${searchQuery}».</div>
+                        <div class="yh-footer-support" dir="rtl" style="margin-top:0;">
+                            <span>للتواصل مع الدعم لاقتراح ميزه او اضافة اغنيه :</span>
+                            <a
+                                href="https://t.me/yhmusic_bot"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="yh-support-link"
+                            >
+                                اضغط هنا
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGainNode = audioCtx.createGain();
+                masterGainNode.gain.value = isMuted ? 0 : masterVolume * 0.25;
+                masterGainNode.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration, type = 'sine', vol = 0.2) {
+            if (!audioCtx || !masterGainNode) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(masterGainNode);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+        }
+
+        function startMoodSynth(mood) {
+            stopMoodSynth();
+            initAudioContext();
+            stepCounter = 0;
+
+            const patterns = {
+                tarab: { tempo: 460, notes: [293.66, 311.13, 369.99, 392.00, 440.00, 392.00, 369.99, 311.13], type: 'triangle' },
+                tarab_soft: { tempo: 520, notes: [261.63, 293.66, 329.63, 392.00, 349.23, 329.63, 293.66, 261.63], type: 'sine' },
+                chill: { tempo: 650, notes: [220.00, 261.63, 329.63, 392.00, 293.66, 349.23, 440.00, 329.63], type: 'sine' },
+                hype: { tempo: 240, notes: [110.00, 110.00, 130.81, 110.00, 146.83, 110.00, 164.81, 130.81], type: 'triangle' }
+            };
+
+            const cfg = patterns[mood] || patterns.chill;
+
+            synthTimer = setInterval(() => {
+                if (!isPlaying) return;
+                const note = cfg.notes[stepCounter % cfg.notes.length];
+                if (mood === 'hype') {
+                    playTone(note, 0.19, 'triangle', 0.18);
+                    if (stepCounter % 2 === 0) {
+                        playTone(65, 0.12, 'sine', 0.32);
+                    }
+                } else {
+                    playTone(note, cfg.tempo / 1000 * 1.1, cfg.type, 0.16);
+                }
+                stepCounter++;
+            }, cfg.tempo);
+        }
+
+        function stopMoodSynth() {
+            if (synthTimer) {
+                clearInterval(synthTimer);
+                synthTimer = null;
+            }
+        }
+
+        function updateFavoritesUI() {
+            favCountBadge.textContent = String(favoriteIds.length);
+            favSectionCount.textContent = `${favoriteIds.length} أغاني`;
+
+            if (currentTrackIndex >= 0 && ALL_TRACKS[currentTrackIndex]) {
+                const curTrack = ALL_TRACKS[currentTrackIndex];
+                const liked = isFavorite(curTrack.id);
+                playerFavBtn.classList.toggle('active', liked);
+                playerFavBtn.innerHTML = `<i class="fa-solid fa-bookmark text-sm"></i>`;
+            } else {
+                playerFavBtn.classList.remove('active');
+                playerFavBtn.innerHTML = `<i class="fa-solid fa-bookmark text-sm"></i>`;
+            }
+        }
+
+        function renderFavoritesSection() {
+            const favTracks = ALL_TRACKS
+                .map((t, idx) => ({ ...t, globalIndex: idx }))
+                .filter(t => isFavorite(t.id) && matchesSearch(t));
+
+            favoritesGrid.innerHTML = '';
+
+            if (favTracks.length === 0) {
+                favoritesGrid.innerHTML = `
+                    <div class="fav-empty-box md:col-span-2">
+                        لا توجد أغاني في المفضلة بعد. اضغط على أيقونة المفضلة <i class="fa-regular fa-bookmark text-white mx-1"></i> بجانب أي أغنية لإضافتها هنا.
+                    </div>
+                `;
+                return;
+            }
+
+            favTracks.forEach((track, i) => {
+                const isActive = track.globalIndex === currentTrackIndex;
+                const card = document.createElement('div');
+                card.className = `track-card p-4 flex items-center justify-between gap-4 ${isActive ? 'active' : ''}`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-sm ${
+                            isActive ? 'accent-bg' : 'bg-white/[0.07] text-zinc-300'
+                        }">
+                            ${isActive && isPlaying
+                                ? `<div class="eq-bars" style="height:12px;"><div class="eq-bar" style="background:var(--accent-text)"></div><div class="eq-bar" style="background:var(--accent-text)"></div><div class="eq-bar" style="background:var(--accent-text)"></div></div>`
+                                : (i + 1)
+                            }
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm sm:text-base font-bold text-white truncate">${track.title}</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 flex-shrink-0">
+                        <button type="button" class="fav-btn active" data-fav-id="${track.id}" title="إزالة من المفضلة" aria-label="إزالة من المفضلة">
+                            <i class="fa-solid fa-bookmark text-xs"></i>
+                        </button>
+                        <button type="button" class="w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] hover:scale-105 transition ${
+                            isActive ? 'accent-bg border-transparent' : 'text-white'
+                        }">
+                            <i class="fa-solid ${isActive && isPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                const favBtn = card.querySelector('[data-fav-id]');
+                if (favBtn) {
+                    favBtn.addEventListener('click', (e) => toggleFavorite(track.id, e));
+                }
+                card.addEventListener('click', () => {
+                    if (currentTrackIndex === track.globalIndex) {
+                        togglePlayPause();
+                    } else {
+                        playTrack(track.globalIndex);
+                    }
+                });
+                favoritesGrid.appendChild(card);
+            });
+        }
+
+        function setActiveView(view) {
+            activeView = view;
+            const isFav = view === 'favorites';
+            const isCustom = view === 'custom';
+            const customSection = document.getElementById('customPlaylistsSection');
+            const tabCustomBtn = document.getElementById('tabCustomBtn');
+
+            favoritesSection.classList.toggle('hidden', !isFav);
+            if (customSection) customSection.classList.toggle('hidden', !isCustom);
+            playlistsContainer.classList.toggle('hidden', isFav || isCustom);
+
+            tabAllBtn.className = (!isFav && !isCustom)
+                ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg transition'
+                : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition';
+
+            tabFavBtn.className = isFav
+                ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg transition flex items-center gap-2'
+                : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition flex items-center gap-2';
+
+            const customPlCountBadge = document.getElementById('customPlCountBadge');
+            if (tabCustomBtn) {
+                tabCustomBtn.className = isCustom
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg transition flex items-center gap-2'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white transition flex items-center gap-2';
+            }
+            if (customPlCountBadge) {
+                customPlCountBadge.className = isCustom
+                    ? 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-black/15 text-black border border-black/20'
+                    : 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white border border-white/20';
+            }
+
+            const tabFavIcon = tabFavBtn.querySelector('i');
+            if (tabFavIcon) {
+                tabFavIcon.className = isFav ? 'fa-solid fa-bookmark text-black' : 'fa-solid fa-bookmark text-white';
+            }
+            if (favCountBadge) {
+                favCountBadge.className = isFav
+                    ? 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-black/15 text-black border border-black/20'
+                    : 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white border border-white/20';
+            }
+
+            if (isFav) renderFavoritesSection();
+            if (isCustom) renderCustomPlaylistsUI();
+        }
+
+        function handleTrackEnded() {
+            if (currentTrackIndex === -1) return;
+            const track = ALL_TRACKS[currentTrackIndex];
+
+            if (repeatMode === 'one') {
+                currentTime = 0;
+                currentTimeLabel.textContent = '0:00';
+                updateProgressFill(0);
+                if (usingRealAudio && realAudio) {
+                    realAudio.currentTime = 0;
+                    realAudio.play().catch(() => {
+                        usingRealAudio = false;
+                        startMoodSynth(track.mood);
+                        startProgressTimer();
+                    });
+                } else {
+                    startMoodSynth(track.mood);
+                    startProgressTimer();
+                }
+                saveSession();
+                return;
+            }
+
+            if (shuffleMode && ALL_TRACKS.length > 1) {
+                let nextIdx = Math.floor(Math.random() * ALL_TRACKS.length);
+                if (nextIdx === currentTrackIndex) nextIdx = (currentTrackIndex + 1) % ALL_TRACKS.length;
+                playTrack(nextIdx);
+            } else {
+                playTrack(currentTrackIndex + 1);
+            }
+        }
+
+        function playTrack(index) {
+            if (index < 0) index = ALL_TRACKS.length - 1;
+            if (index >= ALL_TRACKS.length) index = 0;
+
+            currentTrackIndex = index;
+            const track = ALL_TRACKS[currentTrackIndex];
+            currentTime = 0;
+            isPlaying = true;
+            usingRealAudio = false;
+
+            stopMoodSynth();
+            clearInterval(progressInterval);
+            if (realAudio) {
+                realAudio.pause();
+                realAudio.currentTime = 0;
+            }
+
+            currentTrackTitle.textContent = track.title;
+            currentTrackSubtitle.textContent = `${track.artist} • ${track.playlistTitle}`;
+            durationLabel.textContent = formatTime(track.duration);
+            updateProgressFill(0);
+            currentTimeLabel.textContent = '0:00';
+
+            updatePlayUI();
+            updateFavoritesUI();
+            renderPlaylists();
+            if (activeView === 'favorites') renderFavoritesSection();
+            if (activeView === 'custom') renderCustomPlaylistsUI();
+
+            const audioSrc = track.src || `audio/${track.id}.mp3`;
+            if (realAudio && audioSrc) {
+                realAudio.src = audioSrc;
+                realAudio.volume = isMuted ? 0 : masterVolume;
+                realAudio.play().then(() => {
+                    usingRealAudio = true;
+                }).catch(() => {
+                    usingRealAudio = false;
+                    startMoodSynth(track.mood);
+                    startProgressTimer();
+                });
+            } else {
+                startMoodSynth(track.mood);
+                startProgressTimer();
+            }
+            saveSession();
+        }
+
+        function togglePlayPause() {
+            if (currentTrackIndex === -1) {
+                playTrack(0);
+                return;
+            }
+            isPlaying = !isPlaying;
+            const track = ALL_TRACKS[currentTrackIndex];
+            if (isPlaying) {
+                if (usingRealAudio && realAudio) {
+                    realAudio.play().catch(() => {
+                        usingRealAudio = false;
+                        startMoodSynth(track.mood);
+                        startProgressTimer();
+                    });
+                } else {
+                    startMoodSynth(track.mood);
+                    startProgressTimer();
+                }
+            } else {
+                stopMoodSynth();
+                clearInterval(progressInterval);
+                if (realAudio) realAudio.pause();
+            }
+            updatePlayUI();
+            renderPlaylists();
+        }
+
+        function updatePlayUI() {
+            playPauseIcon.className = isPlaying ? 'fa-solid fa-pause text-sm' : 'fa-solid fa-play text-sm';
+            if (isPlaying) {
+                playerEq.classList.remove('eq-paused');
+            } else {
+                playerEq.classList.add('eq-paused');
+            }
+        }
+
+        function startProgressTimer() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying || currentTrackIndex === -1) return;
+                const track = ALL_TRACKS[currentTrackIndex];
+                currentTime++;
+                if (currentTime % 5 === 0) saveSession();
+                if (currentTime >= track.duration) {
+                    clearInterval(progressInterval);
+                    stopMoodSynth();
+                    handleTrackEnded();
+                    return;
+                }
+                currentTimeLabel.textContent = formatTime(currentTime);
+                updateProgressFill((currentTime / track.duration) * 100);
+            }, 1000);
+        }
+
+        function updateVolumeSliderFill(val) {
+            const bg = `linear-gradient(to right, var(--accent-color) ${val}%, rgba(255, 255, 255, 0.16) ${val}%)`;
+            masterVolumeSlider.style.background = bg;
+            playerVolumeSlider.style.background = bg;
+        }
+
+        function setVolume(val) {
+            const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+            masterVolume = clamped / 100;
+            isMuted = (clamped === 0);
+            masterVolumeSlider.value = clamped;
+            playerVolumeSlider.value = clamped;
+            volumePercent.textContent = `${clamped}%`;
+            updateVolumeSliderFill(clamped);
+            try { localStorage.setItem(VOL_STORAGE_KEY, String(clamped)); } catch {}
+
+            if (masterGainNode) {
+                masterGainNode.gain.value = isMuted ? 0 : masterVolume * 0.25;
+            }
+            if (realAudio) {
+                realAudio.volume = isMuted ? 0 : masterVolume;
+            }
+
+            const iconClass = clamped === 0 ? 'fa-volume-xmark' : (clamped < 50 ? 'fa-volume-low' : 'fa-volume-high');
+            volumeIcon.className = `fa-solid ${iconClass} accent-text w-5`;
+            playerVolIcon.className = `fa-solid ${iconClass} text-sm`;
+        }
+
+        function openDrawer() {
+            drawerOverlay.classList.add('open');
+            drawerPanel.classList.add('open');
+        }
+        function closeDrawer() {
+            drawerOverlay.classList.remove('open');
+            drawerPanel.classList.remove('open');
+        }
+        menuBtn.addEventListener('click', openDrawer);
+        closeMenuBtn.addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+
+        toggleThemePicker.addEventListener('click', () => {
+            colorPickerContent.classList.toggle('open');
+            pickerArrow.classList.toggle('rotate-180');
+        });
+
+        masterVolumeSlider.addEventListener('input', e => setVolume(Number(e.target.value)));
+        playerVolumeSlider.addEventListener('input', e => setVolume(Number(e.target.value)));
+
+        let prevVol = 75;
+        function toggleMute() {
+            if (isMuted || masterVolume === 0) {
+                setVolume(prevVol > 0 ? prevVol : 75);
+            } else {
+                prevVol = Math.round(masterVolume * 100);
+                setVolume(0);
+            }
+        }
+        muteToggleBtn.addEventListener('click', toggleMute);
+        playerMuteBtn.addEventListener('click', toggleMute);
+
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        nextBtn.addEventListener('click', () => {
+            if (shuffleMode && ALL_TRACKS.length > 1) {
+                let nextIdx = Math.floor(Math.random() * ALL_TRACKS.length);
+                if (nextIdx === currentTrackIndex) nextIdx = (currentTrackIndex + 1) % ALL_TRACKS.length;
+                playTrack(nextIdx);
+            } else {
+                playTrack(currentTrackIndex + 1);
+            }
+        });
+        prevBtn.addEventListener('click', () => playTrack(currentTrackIndex - 1));
+
+        progressSlider.addEventListener('input', e => {
+            const pct = Number(e.target.value);
+            updateProgressFill(pct);
+            if (currentTrackIndex === -1) return;
+            const track = ALL_TRACKS[currentTrackIndex];
+            currentTime = Math.floor((pct / 100) * track.duration);
+            currentTimeLabel.textContent = formatTime(currentTime);
+            if (usingRealAudio && realAudio && Number.isFinite(realAudio.duration) && realAudio.duration > 0) {
+                realAudio.currentTime = (pct / 100) * realAudio.duration;
+            }
+        });
+
+        if (realAudio) {
+            realAudio.addEventListener('loadedmetadata', () => {
+                if (currentTrackIndex === -1) return;
+                const actualDuration = realAudio.duration;
+                if (Number.isFinite(actualDuration) && actualDuration > 0) {
+                    const activeTrack = ALL_TRACKS[currentTrackIndex];
+                    // Use the real file duration when no duration was supplied.
+                    // A supplied duration is also a deliberate playback cutoff.
+                    if (!Number.isFinite(activeTrack.duration) || activeTrack.duration <= 0) {
+                        activeTrack.duration = actualDuration;
+                    }
+                    const displayDuration = Math.min(activeTrack.duration, actualDuration);
+                    durationLabel.textContent = formatTime(displayDuration);
+                    if (realAudio.currentTime > 0) {
+                        currentTimeLabel.textContent = formatTime(realAudio.currentTime);
+                    }
+                }
+            });
+            realAudio.addEventListener('timeupdate', () => {
+                if (!usingRealAudio || currentTrackIndex === -1 || !isPlaying) return;
+                const activeTrack = ALL_TRACKS[currentTrackIndex];
+                const actualDuration = Number.isFinite(realAudio.duration) && realAudio.duration > 0
+                    ? realAudio.duration
+                    : activeTrack.duration;
+                const dur = Number.isFinite(activeTrack.duration) && activeTrack.duration > 0
+                    ? Math.min(activeTrack.duration, actualDuration)
+                    : actualDuration;
+                if (dur > 0 && realAudio.currentTime >= dur) {
+                    realAudio.pause();
+                    handleTrackEnded();
+                    return;
+                }
+                currentTime = Math.floor(realAudio.currentTime);
+                currentTimeLabel.textContent = formatTime(currentTime);
+                if (dur > 0) updateProgressFill((realAudio.currentTime / dur) * 100);
+                if (currentTime % 5 === 0) saveSession();
+            });
+            realAudio.addEventListener('ended', () => {
+                handleTrackEnded();
+            });
+        }
+
+        tabAllBtn.addEventListener('click', () => setActiveView('all'));
+        tabFavBtn.addEventListener('click', () => setActiveView('favorites'));
+        playerFavBtn.addEventListener('click', () => {
+            if (currentTrackIndex >= 0 && ALL_TRACKS[currentTrackIndex]) {
+                toggleFavorite(ALL_TRACKS[currentTrackIndex].id);
+            }
+        });
+
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const tabCustomBtn = document.getElementById('tabCustomBtn');
+
+        function syncPlaybackModesUI() {
+            if (shuffleBtn) shuffleBtn.classList.toggle('active', shuffleMode);
+            if (repeatBtn) {
+                const isRepeatOne = repeatMode === 'one';
+                repeatBtn.classList.toggle('active', isRepeatOne);
+                repeatBtn.classList.toggle('repeat-one', isRepeatOne);
+                repeatBtn.title = isRepeatOne
+                    ? 'تكرار الأغنية مفعّل (سيعيد الأغنية الحالية)'
+                    : 'تكرار متوقف (سينتقل للأغنية التالية)';
+            }
+        }
+
+        if (shuffleBtn) {
+            shuffleBtn.addEventListener('click', () => {
+                shuffleMode = !shuffleMode;
+                syncPlaybackModesUI();
+                saveSession();
+            });
+        }
+        if (repeatBtn) {
+            repeatBtn.addEventListener('click', () => {
+                repeatMode = repeatMode === 'one' ? 'off' : 'one';
+                syncPlaybackModesUI();
+                saveSession();
+            });
+        }
+
+        function syncFooterSupportVisibility() {
+            const footerSupport = document.getElementById('footerSupportBox');
+            if (!footerSupport) return;
+            footerSupport.style.display = searchQuery ? 'none' : '';
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                syncFooterSupportVisibility();
+                if (activeView === 'favorites') renderFavoritesSection();
+                else if (activeView === 'custom') renderCustomPlaylistsUI();
+                else renderPlaylists();
+            });
+        }
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                syncFooterSupportVisibility();
+                if (activeView === 'favorites') renderFavoritesSection();
+                else if (activeView === 'custom') renderCustomPlaylistsUI();
+                else renderPlaylists();
+            });
+        }
+        if (tabCustomBtn) {
+            tabCustomBtn.addEventListener('click', () => setActiveView('custom'));
+        }
+
+        function renderCustomPlaylistsUI() {
+            updateCustomPlBadge();
+            const chipsEl = document.getElementById('customPlChips');
+            const gridEl = document.getElementById('customPlTracksGrid');
+            if (!chipsEl || !gridEl) return;
+
+            chipsEl.innerHTML = '';
+            gridEl.innerHTML = '';
+
+            if (customPlaylists.length === 0) {
+                gridEl.innerHTML = '<div class="fav-empty-box md:col-span-2">لا توجد قوائم تشغيل مخصصة بعد. اضغط على «قائمة جديدة» لإنشاء أول قائمة.</div>';
+                return;
+            }
+
+            if (!customPlaylists.some(p => p.id === activeCustomPlId)) {
+                activeCustomPlId = customPlaylists[0].id;
+            }
+
+            customPlaylists.forEach(pl => {
+                const wrap = document.createElement('div');
+                wrap.className = 'inline-flex items-center gap-1';
+
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `custom-pl-chip ${pl.id === activeCustomPlId ? 'active' : ''}`;
+                chip.textContent = `${pl.name} (${pl.trackIds.length})`;
+                chip.addEventListener('click', () => {
+                    activeCustomPlId = pl.id;
+                    renderCustomPlaylistsUI();
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'mini-action-btn';
+                delBtn.title = `حذف قائمة ${pl.name}`;
+                delBtn.setAttribute('aria-label', `حذف قائمة ${pl.name}`);
+                delBtn.innerHTML = '<i class="fa-solid fa-trash text-xs"></i>';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    customPlaylists = customPlaylists.filter(p => p.id !== pl.id);
+                    if (activeCustomPlId === pl.id) {
+                        activeCustomPlId = customPlaylists[0]?.id || null;
+                    }
+                    saveCustomPlaylists();
+                    renderCustomPlaylistsUI();
+                });
+
+                wrap.appendChild(chip);
+                wrap.appendChild(delBtn);
+                chipsEl.appendChild(wrap);
+            });
+
+            const activePl = customPlaylists.find(p => p.id === activeCustomPlId);
+            if (!activePl || activePl.trackIds.length === 0) {
+                gridEl.innerHTML = '<div class="fav-empty-box md:col-span-2">هذه القائمة فارغة. اضغط على زر (+) بجانب أي أغنية لإضافتها هنا.</div>';
+                return;
+            }
+
+            activePl.trackIds.forEach((tid, i) => {
+                const globalIdx = ALL_TRACKS.findIndex(t => t.id === tid);
+                if (globalIdx === -1) return;
+                const track = ALL_TRACKS[globalIdx];
+                const isActive = globalIdx === currentTrackIndex;
+                const card = document.createElement('div');
+                card.className = `track-card p-4 flex items-center justify-between gap-4 ${isActive ? 'active' : ''}`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-sm ${isActive ? 'accent-bg' : 'bg-white/[0.07] text-zinc-300'}">${i + 1}</div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm sm:text-base font-bold text-white truncate">${track.title}</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button type="button" class="mini-action-btn" title="إزالة من القائمة">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                        <button type="button" class="w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.04] ${isActive ? 'accent-bg border-transparent' : 'text-white'}">
+                            <i class="fa-solid ${isActive && isPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                card.querySelector('.mini-action-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    activePl.trackIds = activePl.trackIds.filter(id => id !== tid);
+                    saveCustomPlaylists();
+                    renderCustomPlaylistsUI();
+                });
+                card.addEventListener('click', () => {
+                    if (currentTrackIndex === globalIdx) togglePlayPause();
+                    else playTrack(globalIdx);
+                });
+                gridEl.appendChild(card);
+            });
+        }
+
+        const createPlModal = document.getElementById('createPlModal');
+        const addToPlModal = document.getElementById('addToPlModal');
+        document.getElementById('openCreatePlBtn')?.addEventListener('click', () => createPlModal?.classList.add('open'));
+        document.getElementById('closeCreatePlModal')?.addEventListener('click', () => createPlModal?.classList.remove('open'));
+        document.getElementById('cancelCreatePlBtn')?.addEventListener('click', () => createPlModal?.classList.remove('open'));
+        document.getElementById('confirmCreatePlBtn')?.addEventListener('click', () => {
+            const input = document.getElementById('newPlNameInput');
+            const name = input?.value.trim();
+            if (!name) return;
+            const newPl = { id: 'pl_' + Date.now(), name, trackIds: [] };
+            customPlaylists.push(newPl);
+            activeCustomPlId = newPl.id;
+            saveCustomPlaylists();
+            input.value = '';
+            createPlModal?.classList.remove('open');
+            renderCustomPlaylistsUI();
+        });
+
+        function openAddToPlModal(trackId) {
+            pendingTrackIdForPl = trackId;
+            const listEl = document.getElementById('addToPlList');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            if (customPlaylists.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-zinc-400 text-center py-3">أنشئ قائمة أولاً من تبويب «قوائمي».</p>';
+            } else {
+                customPlaylists.forEach(pl => {
+                    const exists = pl.trackIds.includes(trackId);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-sm font-bold text-white';
+                    btn.innerHTML = `<span>${pl.name}</span><span class="text-xs text-zinc-400">${exists ? 'مضافة ✓' : '+ إضافة'}</span>`;
+                    btn.addEventListener('click', () => {
+                        if (!exists) {
+                            pl.trackIds.push(trackId);
+                            saveCustomPlaylists();
+                            renderCustomPlaylistsUI();
+                        }
+                        addToPlModal?.classList.remove('open');
+                    });
+                    listEl.appendChild(btn);
+                });
+            }
+            addToPlModal?.classList.add('open');
+        }
+        document.getElementById('closeAddToPlModal')?.addEventListener('click', () => addToPlModal?.classList.remove('open'));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedVol = Number(localStorage.getItem(VOL_STORAGE_KEY));
+            const initialVol = Number.isFinite(savedVol) && localStorage.getItem(VOL_STORAGE_KEY) !== null ? savedVol : 75;
+            applyTheme(currentThemeId);
+            renderPlaylists();
+            updateFavoritesUI();
+            setVolume(initialVol);
+            updateCustomPlBadge();
+            try {
+                const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+                if (sess) {
+                    shuffleMode = Boolean(sess.shuffleMode);
+                    repeatMode = sess.repeatMode === 'one' ? 'one' : 'off';
+                    syncPlaybackModesUI();
+                    if (typeof sess.trackIndex === 'number' && sess.trackIndex >= 0 && ALL_TRACKS[sess.trackIndex]) {
+                        currentTrackIndex = sess.trackIndex;
+                        const tr = ALL_TRACKS[currentTrackIndex];
+                        currentTrackTitle.textContent = tr.title;
+                        currentTrackSubtitle.textContent = `${tr.artist} • ${tr.playlistTitle}`;
+                        durationLabel.textContent = formatTime(tr.duration);
+                        currentTime = Math.min(Number(sess.currentTime) || 0, tr.duration);
+                        currentTimeLabel.textContent = formatTime(currentTime);
+                        updateProgressFill((currentTime / tr.duration) * 100);
+                        updateFavoritesUI();
+                        renderPlaylists();
+                    }
+                }
+            } catch {}
+            if (currentTrackIndex === -1) updateProgressFill(0);
+        });
+    </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js");
+  });
+}
+    </script>
+</body>
+</html>
